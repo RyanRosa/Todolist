@@ -31,4 +31,15 @@ public class UserService {
 		userRepository.deleteById(id);
 	}
 
+	public User update(Long id, UserRecord user) {
+		User update = userRepository.getReferenceById(id);
+		updateData(user, update);
+		return userRepository.save(update);
+		
+	}
+	
+	private void updateData(UserRecord userRecord, User update) {
+		update.setName(userRecord.name());
+		update.setNickname(userRecord.nickname());
+	}
 }

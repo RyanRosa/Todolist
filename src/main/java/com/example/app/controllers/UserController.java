@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -39,17 +40,23 @@ public class UserController {
 		return ResponseEntity.ok().body(userService.findById(id));
 	}
 
-	@Operation(description = "Save user")
+	@Operation(description = "Create user")
 	@PostMapping
 	public ResponseEntity<User> insert(@RequestBody UserRecord userRecord) {
 		userService.save(userRecord);
 		URI uri = ServletUriComponentsBuilder.fromCurrentRequest().build().toUri();
 		return ResponseEntity.created(uri).build();
 	}
+	
+	@Operation(description = "Update User")
+	@PutMapping(value = "/{id}")
+	public ResponseEntity<User> update(@PathVariable Long id, @RequestBody UserRecord userRecord){
+		User user = userService.update(id, userRecord);
+		return ResponseEntity.ok().body(user);
+	}
 
 	@Operation(description = "Delete user by id")
 	@DeleteMapping(value = "/{id}")
-
 	public ResponseEntity<Void> insert(@PathVariable Long id) {
 		userService.delete(id);
 		return ResponseEntity.noContent().build();
