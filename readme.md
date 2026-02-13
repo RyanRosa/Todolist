@@ -27,7 +27,7 @@ Antes de executar o projeto, certifique-se de ter o seguinte instalado em sua m�
 
 ---
 
-## 📥 Como Executar o Projeto
+## Como Executar o Projeto
 
 ### 1. Clonar o Repositório
 
@@ -67,7 +67,7 @@ Você pode iniciar o projeto importando em sua IDE, encontre a classe principal 
 
 A API estará rodando em localhost:8080.
 
-Acesse localhost:8080/swagger-ui/index.html para ter acesso a documentação do projeto.
+Acesse http://localhost:8080/swagger-ui/index.html para ter acesso a documentação do projeto.
 
 ---
 
@@ -86,7 +86,7 @@ Esta API expõe os seguintes endpoints para a gestão do recurso User:
 
 | Operação          | Requisição	                | Corpo da Requisição (JSON)              |
 | :---------------- | :---------------------------- | :-------------------------------------- |
-| CREATE (POST)     | http://localhost:8080/users   | {"name": "isabela", "nickname": "zizi"} |
+| CREATE (POST)     | http://localhost:8080/users   | {"name": "isabella", "nickname": "zizi"} |
 | READ ALL (GET)    | http://localhost:8080/users	| (Nenhum)                                |
 | READ ONE (GET)	| http://localhost:8080/users/1	| (Nenhum)                                |
 | UPDATE (PUT)      | http://localhost:8080/users/1	| {"nome": "camila", "nickname": "cami"}  |
@@ -95,7 +95,7 @@ Esta API expõe os seguintes endpoints para a gestão do recurso User:
 
 ---
 
-## 🛠️ Detalhes da Implementação
+## Detalhes da Implementação
 
 **Modelo de Dados:** A entidade principal está definida na classe User.java.
 
